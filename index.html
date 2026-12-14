@@ -1,306 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0713169002837255" 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WiFi Hotspot Info Page</title>
+  
+  <!-- Google AdSense Main Script (Load once in head) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0713169002837255" 
     crossorigin="anonymous">
-    </script>
-    <meta name="google-adsense-account" content="ca-pub-0713169002837255">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WiFi Hotspot Info Page</title>
-    <style>
-        :root {
-            --primary: #007A87;
-            --primary-hover: #005f69;
-            --bg-light: #f8f9fa;
-            --text-dark: #333333;
-            --shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #ffffff;
-            color: var(--text-dark);
-            text-align: center;
-        }
+  </script>
 
-        .container {
-            max-width: auto;
-            margin: 0 auto;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        
-        .ad-slot {
-            max-width: auto;
-            margin: 0 auto;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        /* Banner Style */
-        .banner {
-            background: linear-gradient(135deg, #005f69 0%, #007A87 100%);
-            color: white;
-            padding: 30px 20px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
-        }
-        .banner h1 {
-            margin: 0 0 10px 0;
-            font-size: 28px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .banner p {
-            margin: 0;
-            font-size: 16px;
-            opacity: 0.9;
-        }
-        .ssid-box {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 6px 16px;
-            border-radius: 20px;
-            margin-top: 10px;
-            font-weight: bold;
-            font-size: 18px;
-            letter-spacing: 0.5px;
-        }
-
-        h2 {
-            font-size: 20px;
-            color: #222;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 20px;
-            position: relative;
-        }
-
-        /* Steps Layout */
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 35px;
-        }
-        .step-card {
-            background: var(--bg-light);
-            padding: 15px 10px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        }
-        .step-num {
-            background: var(--primary);
-            color: white;
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            margin: 0 auto 10px auto;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .step-card h3 {
-            margin: 0 0 6px 0;
-            font-size: 13px;
-            text-transform: uppercase;
-        }
-        .step-card p {
-            margin: 0;
-            font-size: 11px;
-            color: #666;
-            line-height: 1.3;
-        }
-
-        /* Pricing Grid */
-        .plans-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 35px;
-        }
-        .plan-card {
-            border: 2px solid #eef0f2;
-            border-radius: 10px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            background: white;
-            transition: transform 0.2s;
-        }
-        .plan-header {
-            color: white;
-            padding: 10px 5px;
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .p1 { background-color: #4CAF50; }
-        .p2 { background-color: #2196F3; }
-        .p3 { background-color: #009688; }
-        
-        .plan-body {
-            padding: 15px 5px;
-            flex-grow: 1;
-        }
-        .price {
-            font-size: 24px;
-            font-weight: bold;
-            color: #111;
-            margin-bottom: 4px;
-        }
-        .desc {
-            font-size: 11px;
-            color: #777;
-            margin: 0;
-        }
-
-        /* Payment Footer */
-        .payment-methods {
-            background: var(--bg-light);
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 25px;
-            font-size: 13px;
-            color: #555;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .method-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* Action Button */
-        .cta-btn {
-            display: block;
-            background-color: var(--primary);
-            color: white;
-            text-decoration: none;
-            padding: 16px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: var(--shadow);
-            transition: background 0.2s;
-        }
-        .cta-btn:hover {
-            background-color: var(--primary-hover);
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 480px) {
-            .steps-container, .plans-grid {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-            .step-card, .plan-card {
-                padding: 15px;
-            }
-        }
-    </style>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.5;
+      color: #222;
+    }
+    .ad-container {
+      width: 100%;
+      margin: 20px 0;
+      text-align: center;
+      min-height: 90px; /* Prevents layout shift while loading */
+      overflow: hidden;
+    }
+    .plan-card, .steps, .payments {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background-color: #0066cc;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      margin-top: 20px;
+      box-sizing: border-box;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Banner Section -->
-        <div class="banner">
-            <h1>Need WiFi?</h1>
-            <p>Connect to our high-speed network:</p>
-            <div class="ssid-box">📶 Istiqomp.NET Hotspot</div>
-        </div>
-        <div class="ad-slot" style="text-align: center;">
-          <!-- Paste your ad network script or banner markup here -->
-          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0713169002837255"
-                 crossorigin="anonymous"></script>
-            <!-- istiqomp header -->
-            <ins class="adsbygoogle"
-                 style="display:block"
-                 data-ad-client="ca-pub-0713169002837255"
-                 data-ad-slot="4906236596"
-                 data-ad-format="auto"
-                 data-full-width-responsive="true"></ins>
-            <script>
-                 (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-        </div>
-        <!-- How it Works -->
-        <h2>How To Get Online</h2>
-        <div class="steps-container">
-            <div class="step-card">
-                <div class="step-num">1</div>
-                <h3>Choose Plan</h3>
-                <p>Select your voucher duration below.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">2</div>
-                <h3>Pay Bill</h3>
-                <p>Pay via Cashier, Mobile Wallet, or QR.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">3</div>
-                <h3>Get Code</h3>
-                <p>Receive your unique code instantly.</p>
-            </div>
-        </div>
-
-        <!-- Pricing Section -->
-        <h2>Available Voucher Plans</h2>
-        <div class="plans-grid">
-            <div class="plan-card">
-<a href="https://wa.me/628129007490?text=Saya%20ingin%20order%20voucher%201%20jam" class="plan-card">
-                <div class="plan-header p1">1 Hour Pass</div>
-                <div class="plan-body">
-                    <div class="price">Rp. 1.000</div>
-                    <p class="desc">Ideal for quick browsing.</p>
-                </div>
-</a>
-            </div>
-            <div class="plan-card">
-<a href="https://wa.me/628129007490?text=Saya%20ingin%20order%20voucher%2024%20jam" class="plan-card">
-                <div class="plan-header p2">24 Hour Pass</div>
-                <div class="plan-body">
-                    <div class="price">Rp. 5.000</div>
-                    <p class="desc">Our most popular plan!</p>
-                </div>
-</a>
-            </div>
-            <div class="plan-card">
-<a href="https://wa.me/628129007490?text=Saya%20ingin%20order%20voucher%207%20hari" class="plan-card">
-                <div class="plan-header p3">7 Day Pass</div>
-                <div class="plan-body">
-                    <div class="price">Rp. 20.000</div>
-                    <p class="desc">Best value for long stays.</p>
-                </div>
-</a>
-            </div>
-        </div>
-
-        <!-- Payment Info -->
-        <h2>Accepted Payment Methods</h2>
-        <div class="payment-methods">
-            <div class="method-item">💵 Cash at Counter</div>
-            <div class="method-item">📱 Mobile Wallet</div>
-            <div class="method-item">💳 Credit/Debit Card</div>
-        </div>
-
-        <!-- Action Button -->
-        <!-- REPLACE 'https://wa.me' WITH YOUR PAYMENT LINK OR CONTACT METHOD -->
-        <a href="https://wa.me/628129007490" target="_blank" class="cta-btn">
-            Proceed to Payment &amp; Get Voucher
-        </a>
+  <!-- HEADER AD CONTAINER -->
+  <header>
+    <div class="ad-container">
+      <!-- Header Ad Unit -->
+      <!-- istiqomp header -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-0713169002837255"
+             data-ad-slot="4906236596"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
     </div>
+
+    <h1>Need WiFi?</h1>
+    <p>Connect to our high-speed network:</p>
+    <p><strong>📶 Istiqomp.NET Hotspot</strong></p>
+  </header>
+
+  <main>
+    <h2>How To Get Online</h2>
+    <div class="steps">
+      <h3>1. Choose Plan</h3>
+      <p>Select your voucher duration below.</p>
+      
+      <h3>2. Pay Bill</h3>
+      <p>Pay via Cashier, Mobile Wallet, or QR.</p>
+      
+      <h3>3. Get Code</h3>
+      <p>Receive your unique code instantly.</p>
+    </div>
+
+    <h2>Available Voucher Plans</h2>
+    <div class="plan-card">
+      <h3>1 Hour Pass - Rp. 1.000</h3>
+      <p>Ideal for quick browsing.</p>
+    </div>
+
+    <div class="plan-card">
+      <h3>24 Hour Pass - Rp. 5.000</h3>
+      <p>Our most popular plan!</p>
+    </div>
+
+    <div class="plan-card">
+      <h3>7 Day Pass - Rp. 20.000</h3>
+      <p>Best value for long stays.</p>
+    </div>
+
+    <h2>Accepted Payment Methods</h2>
+    <div class="payments">
+      <p>💵 Cash at Counter</p>
+      <p>📱 Mobile Wallet</p>
+      <p>💳 Credit/Debit Card</p>
+    </div>
+
+    <a href="#payment" class="btn">Proceed to Payment & Get Voucher</a>
+  </main>
+
+  <!-- FOOTER AD CONTAINER -->
+  <footer>
+    <div class="ad-container">
+      <!-- Footer Ad Unit -->
+      <!-- istiqomp header -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-0713169002837255"
+             data-ad-slot="4906236596"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+  </footer>
 
 </body>
 </html>
